@@ -525,25 +525,11 @@
         <p>Darujte chvíli péče. Na poukazu DSTUDIO je uvedeno jméno obdarované osoby, hodnota v&nbsp;Kč a&nbsp;datum platnosti; patří k&nbsp;němu smaragdová obálka. Jak poukaz pořídit, vám řekneme při návštěvě nebo po telefonu.</p>
         <a class="btn btn--chocolate" href="tel:+420773706196">Zavolat a&nbsp;zeptat se na poukaz <span class="btn-arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
       </div>
-      <div class="voucher-scene" role="img" aria-label="Dárkový poukaz DSTUDIO: lístek s poli Pro, Hodnota a Platnost do, položený na smaragdové obálce" data-voucher>
-        <div class="voucher-envelope"></div>
-        <div class="voucher-ticket">
-          <div class="voucher-main">
-            <div class="voucher-top">
-              <svg class="voucher-logo" viewBox="0 0 552.514 146.363"><use href="#logo"/></svg>
-              <span class="voucher-no">N°<i></i></span>
-            </div>
-            <p class="voucher-title">Dárkový<br>poukaz</p>
-            <div class="voucher-fields">
-              <div><span>Pro</span><i></i></div>
-              <div><span>Hodnota</span><i></i><span>Kč</span></div>
-              <div><span>Platnost do</span><i></i></div>
-            </div>
-          </div>
-          <div class="voucher-stub"><span>Chvíle péče</span></div>
-        </div>
-        <div class="voucher-sticker"><span class="voucher-sticker-small">dárek</span><span class="voucher-sticker-script">pro vás</span></div>
-      </div>
+      <!-- Fotka tištěného poukazu na obálce (průhledné pozadí). Výměna = nové soubory stejného jména
+           v assets/img/poukaz/; při jiném poměru stran upravit width a height. -->
+      <figure class="voucher-media">
+        <img src="assets/img/poukaz/poukaz-1100.webp" srcset="assets/img/poukaz/poukaz-760.webp 760w, assets/img/poukaz/poukaz-1100.webp 1100w, assets/img/poukaz/poukaz-1468.webp 1468w" sizes="(min-width: 60em) 52vw, 92vw" alt="Dárkový poukaz DSTUDIO s poli Pro, Hodnota a Platnost do, položený na smaragdové obálce převázané hnědou stuhou" width="1468" height="1023" loading="lazy" decoding="async">
+      </figure>
     </div>
   </section>
 
@@ -569,11 +555,12 @@
   </section>
 
   <!-- ============ RECENZE ============ -->
-  <section class="block block--long plane-emerald on-emerald" id="recenze" data-line="emerald">
+  <!-- Celý blok je odkaz na recenze salonu v Mapách Google (stejný profil jako mapa v kontaktu). -->
+  <section class="block block--long block--link plane-emerald on-emerald" id="recenze" data-line="emerald">
     <div class="wrap">
       <h2 class="statement">Vaše zkušenosti s&nbsp;DSTUDIO</h2>
       <div class="block-foot">
-        <p class="eyebrow">Recenze</p>
+        <a class="link-arrow block-link" href="https://www.google.com/maps?cid=1317201520263523139" target="_blank" rel="noopener">Recenze na Google <svg aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden"> (otevře se na nové kartě)</span></a>
         <p class="lead">Děkujeme za důvěru, doporučení a&nbsp;milá slova, která nás každý den inspirují.</p>
       </div>
     </div>

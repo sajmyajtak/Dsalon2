@@ -528,25 +528,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * 6. Gift voucher — slides out of the envelope to the right.
-   *    Where CSS scroll-driven animations exist, CSS does it on its own.
-   * ------------------------------------------------------------------ */
-  const voucher = $('[data-voucher]');
-  if (voucher) {
-    const cssDriven = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-    if (reduceMotion.matches || cssDriven || !('IntersectionObserver' in window)) {
-      voucher.classList.add('is-out');
-    } else {
-      new IntersectionObserver(([entry], io) => {
-        if (!entry.isIntersecting) return;
-        voucher.classList.add('is-out');
-        io.disconnect();
-      }, { threshold: 0.6 }).observe(voucher);
-    }
-  }
-
-  /* ------------------------------------------------------------------ *
-   * 7. Sideways rows (work panes, team photographs): a keyboard stop only
+   * 6. Sideways rows (work panes, team photographs): a keyboard stop only
    *    while they really scroll (phones and tablets); on wide screens
    *    everything in them is in view.
    * ------------------------------------------------------------------ */
@@ -561,7 +543,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * 7b. Skeletons: a picture's placeholder gives way once it has loaded
+   * 6b. Skeletons: a picture's placeholder gives way once it has loaded
    * ------------------------------------------------------------------ */
   const settle = (box) => {
     const img = $('img', box);
@@ -573,7 +555,7 @@
   $$('.sk, [data-fade]').forEach(settle);
 
   /* ------------------------------------------------------------------ *
-   * 7c. Carousel: an endless row that moves on by itself every 3 seconds
+   * 6c. Carousel: an endless row that moves on by itself every 3 seconds
    *     The pictures are copied once in front of and twice behind the real
    *     ones, and the position is always brought back onto the real ones,
    *     so the row never runs out. It moves by transform only, eased in one
@@ -775,7 +757,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * 8. Small things
+   * 7. Small things
    * ------------------------------------------------------------------ */
   $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 })();

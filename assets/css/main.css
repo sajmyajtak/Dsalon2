@@ -3,8 +3,8 @@
    Brand system (Brandbook 2.0): five colours, two typefaces, thin lines,
    calm planes. Nothing here adds a hue the brandbook does not name; the one
    translucent value is the scrim behind the cookie dialog.
-   Inter carries text. Cormorant Garamond is the accent face: the price list,
-   the voucher and the italic lines. League Gothic sets the section headings;
+   Inter carries text. Cormorant Garamond is the accent face: the price list
+   and the italic lines. League Gothic sets the section headings;
    the hero alone uses Instrument Serif and Pinyon Script.
    ========================================================================== */
 
@@ -600,7 +600,7 @@ main > section:not(.hero) > *, .site-footer > * { position: relative; z-index: 2
    An endless row of pictures. Every 3 seconds it moves on by one picture by itself; it
    also moves with the two arrows on the edges of the row, the keyboard arrows, by
    dragging with the mouse, by swiping and with a sideways trackpad swipe (assets/js/
-   main.js, part 7c). It holds still while the mouse rests on it, while it has keyboard
+   main.js, part 6c). It holds still while the mouse rests on it, while it has keyboard
    focus or a finger on it, and while it is off screen. A stop button appears only for
    keyboard users. The current picture lines up with the page column and the row runs
    out to both screen edges. Without scripts it is a plain sideways-scrolling row. */
@@ -682,8 +682,9 @@ html.js .sk.is-loaded img, html:not(.js) .sk img { opacity: 1; }
    page edge. The page line passes behind each block and comes out in the block's
    colour (data-line on the section, read in assets/js/main.js). */
 .block {
+  --block-radius: clamp(1.5rem, 3.2vw, 2.75rem);
   position: relative; z-index: 2;
-  margin-inline: clamp(0.5rem, 1.6vw, 1.5rem); border-radius: clamp(1.5rem, 3.2vw, 2.75rem);
+  margin-inline: clamp(0.5rem, 1.6vw, 1.5rem); border-radius: var(--block-radius);
   padding-block: clamp(2.75rem, 6vw, 5rem) clamp(2rem, 4vw, 3.25rem);
 }
 .block + .section, .section + .block, .gallery + .block { margin-top: 0; }
@@ -700,9 +701,18 @@ html.js .sk.is-loaded img, html:not(.js) .sk img { opacity: 1; }
 }
 .block-foot { display: grid; gap: 1rem; margin-top: clamp(2.5rem, 7vw, 6rem); padding-top: 1.5rem; border-top: 1px solid rgb(244 239 234 / 0.22); }
 .block-foot--action { justify-items: start; gap: 1.25rem; }
+/* A block that is one link (reviews): the outlined button names it, its hit area covers
+   the whole block, and the button answers when the block is hovered. */
+.block-link { justify-self: start; }
+.block--link > .wrap { position: static; }
+.block-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--block-radius); }
+.on-emerald .link-arrow:hover, .on-emerald .link-arrow:focus-visible,
+.block--link:hover .block-link { background: var(--cream); border-color: var(--cream); color: var(--emerald); }
+.block--link:hover .block-link svg { transform: translateX(0.25rem); }
 @media (min-width: 60em) {
   .block-foot { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; align-items: start; }
   .block-foot .eyebrow { grid-column: 1 / 6; padding-top: 0.5rem; }
+  .block-foot .block-link { grid-column: 1 / 6; }
   .block-foot .lead { grid-column: 7 / -1; }
   .block-foot--action { align-items: center; }
   .block-foot--action .lead { grid-column: 1 / 8; }
@@ -954,72 +964,18 @@ html.js .sk.is-loaded img, html:not(.js) .sk img { opacity: 1; }
   .team-intro { grid-column: 3; }
 }
 
-/* ---------- Gift voucher: a ticket on the envelope ----------
-   Deliberately less polished than the rest: a cream ticket with a beige stub behind a
-   dashed perforation, two punched notches, tilted over the emerald envelope, and a round
-   sticker slapped on its corner. Flat brandbook colours, hard edges, no shadows. All
-   sizes inside follow the width of the scene (container units). */
+/* ---------- Gift voucher: the printed voucher on its envelope ----------
+   A photograph with a transparent background beside the text; on wide screens it takes
+   the right half of the page column. */
 .voucher-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: center; }
 .voucher-copy { display: grid; gap: 1.25rem; justify-items: start; }
 .voucher-copy > p:not(.eyebrow) { max-width: 32em; text-wrap: pretty; }
-
-.voucher-scene { position: relative; container-type: inline-size; aspect-ratio: 100 / 74; }
-.voucher-envelope {
-  position: absolute; left: 7%; top: 21%; width: 86%; aspect-ratio: 186 / 106;
-  background: var(--emerald); rotate: 5deg;
-}
-.voucher-ticket {
-  --perf: 79%; --notch: 2.6cqw;
-  --from: translate(-5%, 12%) rotate(-7deg);
-  --to: translate(0, 0) rotate(0deg);
-  position: absolute; left: 4%; top: 9%; width: 88%; aspect-ratio: 180 / 100;
-  display: grid; grid-template-columns: var(--perf) 1fr;
-  rotate: -4deg; transform: var(--to);
-  /* two punched notches where the stub tears off */
-  -webkit-mask: radial-gradient(circle at var(--perf) 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)), radial-gradient(circle at var(--perf) 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px));
-  -webkit-mask-composite: source-in;
-  mask: radial-gradient(circle at var(--perf) 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)), radial-gradient(circle at var(--perf) 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px));
-  mask-composite: intersect;
-}
-.voucher-main {
-  display: grid; align-content: space-between; gap: 2cqw;
-  padding: 4.2cqw 4.4cqw 4cqw; background: var(--cream); color: var(--chocolate);
-  border: 2px solid var(--chocolate); border-right: 0;
-}
-.voucher-top { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
-.voucher-logo { width: 22cqw; fill: currentColor; }
-.voucher-no { display: flex; align-items: flex-end; gap: 0.8cqw; font-size: 2.1cqw; font-weight: 600; letter-spacing: 0.08em; }
-.voucher-no i { width: 9cqw; height: 0.9em; border-bottom: 2px solid var(--chocolate); }
-.voucher-title {
-  font-family: var(--font-display); font-weight: 400; font-stretch: var(--display-width); font-synthesis: none; text-transform: uppercase;
-  font-size: 11.5cqw; line-height: 0.84; letter-spacing: 0.01em;
-}
-.voucher-fields { display: grid; gap: 1.9cqw; }
-.voucher-fields > div { display: flex; align-items: flex-end; gap: 1.4cqw; font-size: 1.9cqw; font-weight: 600; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; }
-.voucher-fields i { flex: 1; height: 0.9em; border-bottom: 2px solid var(--chocolate); }
-.voucher-stub {
-  display: grid; place-items: end center; padding-bottom: 4.5cqw; background: var(--beige); color: var(--chocolate);
-  border: 2px solid var(--chocolate); border-left: 2px dashed var(--chocolate);
-}
-.voucher-stub span {
-  writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap;
-  font-family: var(--font-display); font-weight: 400; font-stretch: var(--display-width); font-synthesis: none; text-transform: uppercase;
-  font-size: 4.4cqw; line-height: 1; letter-spacing: 0.05em;
-}
-.voucher-sticker {
-  --from: scale(0.4) rotate(-50deg);
-  --to: scale(1) rotate(0deg);
-  position: absolute; right: 2%; top: 0; width: 22cqw; aspect-ratio: 1;
-  display: grid; place-content: center; justify-items: center; gap: 0.4cqw;
-  border-radius: 50%; background: var(--emerald); color: var(--cream);
-  rotate: 12deg; transform: var(--to);
-}
-.voucher-sticker-small { font-size: 1.8cqw; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
-.voucher-sticker-script { font-family: var(--font-script); font-size: 6cqw; line-height: 0.9; }
+.voucher-media { margin: 0; }
+.voucher-media img { display: block; width: 100%; height: auto; }
 @media (min-width: 60em) {
   .voucher-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; }
   .voucher-copy { grid-column: 1 / 5; }
-  .voucher-scene { grid-column: 6 / -1; }
+  .voucher-media { grid-column: 6 / -1; }
 }
 
 /* ---------- FAQ ---------- */
@@ -1244,22 +1200,6 @@ html.menu-open .bookbar, html.has-consent-banner .bookbar { display: none; }
 
 /* ---------- Motion (only for people who have not asked for less) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Voucher: the ticket settles onto the envelope and the sticker is slapped on as the
-     section arrives (scroll-driven where supported, otherwise once on arrival). */
-  .js .voucher-ticket, .js .voucher-sticker { transform: var(--from); transition: transform 1.2s var(--ease) 0.1s; }
-  .js .voucher-sticker { transition-delay: 0.45s; }
-  .js .voucher-scene.is-out .voucher-ticket, .js .voucher-scene.is-out .voucher-sticker { transform: var(--to); }
-  @supports (animation-timeline: view()) {
-    .js .voucher-scene .voucher-ticket, .js .voucher-scene .voucher-sticker {
-      transition: none;
-      animation: voucher-in linear both;
-      animation-timeline: view();
-      animation-range: entry 25% cover 38%;
-    }
-    .js .voucher-scene .voucher-sticker { animation-range: entry 70% cover 45%; }
-    @keyframes voucher-in { from { transform: var(--from); } to { transform: var(--to); } }
-  }
-
   @view-transition { navigation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
 }

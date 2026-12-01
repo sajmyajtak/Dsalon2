@@ -27,7 +27,7 @@ vyhledávačích. Před ostrým spuštěním tento řádek z `netlify.toml` sma�
 | `ochrana-osobnich-udaju.html` | Ochrana osobních údajů a cookies |
 | `404.html` | Stránka „nenalezeno“ |
 | `assets/css/main.css` | Všechny styly; nahoře barvy a písma z brandbooku |
-| `assets/js/main.js` | Jediný skript webu (bez knihoven): záložní parallax, linka přes stránku, menu, otevírací doba, ceník, souhlas s mapou, carousel s automatickým posouváním, skeletony, poukaz |
+| `assets/js/main.js` | Jediný skript webu (bez knihoven): záložní parallax, linka přes stránku, menu, otevírací doba, ceník, souhlas s mapou, carousel s automatickým posouváním, skeletony |
 | `assets/fonts/` | Inter, Cormorant Garamond, League Gothic, Instrument Serif a Pinyon Script (vše SIL OFL), hostované lokálně |
 | `assets/logo/` | Logo vytažené z vektoru v brandbooku (čokoládová, krémová, bílá) |
 | `assets/img/hero/` | Scéna pro úvod (na šířku a na výšku) |
@@ -80,7 +80,8 @@ polohy stránky (`assets/js/main.js`, část „0c“):
 - leží nad pozadím sekcí a pod jejich obsahem (CSS, část „The line“).
 
 Bloky jsou sekce s třídou `block` (velké heslo na zaoblené barevné ploše): filozofie
-(čokoládová) a recenze (smaragdová). Další blok vznikne stejným zápisem v `index.html`;
+(čokoládová) a recenze (smaragdová). Blok s recenzemi je celý odkazem na recenze salonu
+v Mapách Google (tlačítko „Recenze na Google“, klikací je celá plocha bloku). Další blok vznikne stejným zápisem v `index.html`;
 linka si ho najde sama.
 
 Trasa se počítá ze skutečného rozložení stránky a přepočítá se při změně velikosti okna
@@ -119,7 +120,7 @@ běží až k oběma okrajům obrazovky a po posledním snímku plynule pokraču
 - Bez JavaScriptu je to obyčejná řada posuvná do strany.
 - Snímky jsou v `index.html` (sekce „SLUŽBY V OBRAZE“); výměna = soubor stejného jména
   v `assets/img/glass/`. Nový snímek = další `.gallery-item` (a upravit „ze 7“ u všech
-  snímků). Interval je `DWELL` v `main.js` (část 7c).
+  snímků). Interval je `DWELL` v `main.js` (část 6c).
 - Současné snímky jsou ilustrační; až budou fotografie ze salonu, stačí je vyměnit.
 
 ### Předlohy efektů
@@ -137,7 +138,7 @@ Bezplatná verze Skiper UI vyžaduje uvedení autora; je uveden zde a v komentá
 ## Značka
 
 Web používá výhradně pět barev z Brandbooku 2.0 a jeho dvě písma: Inter nese běžný
-text, Cormorant Garamond je akcent (kurzivní řádek pod titulky, ceník, poukaz).
+text, Cormorant Garamond je akcent (kurzivní řádek pod titulky, ceník).
 Logo se nikde nesází písmem — všude je vložený schválený vektor.
 
 Nad rámec brandbooku je přidané třetí písmo, **League Gothic** (vysoké úzké verzálky,
@@ -197,9 +198,11 @@ produkt, poměr 4 : 3). Výměna = nahrazení souboru stejného jména.
 
 ## Dárkový poukaz, kontakt, patička
 
-- **Poukaz** je záměrně méně uhlazený: krémový lístek s béžovým ústřižkem za perforací,
-  vyseknutými zářezy a kulatou samolepkou, položený nakřivo na smaragdové obálce. Pole
-  Pro / Hodnota / Platnost do odpovídají tištěnému poukazu z brandbooku.
+- **Poukaz** je fotka tištěného poukazu na smaragdové obálce se stuhou od klienta
+  (`assets/img/poukaz/`, průhledné pozadí, velikosti 760 / 1100 / 1468 px). Výměna =
+  nahrazení souborů stejného jména; při jiném poměru stran upravit `width` a `height`
+  v `index.html`. Na fotce je překlep „Chvile“ (správně „Chvíle“) a logo je na ní
+  přepsané písmem, ne schválený vektor — opravit před tiskem poukazů.
 - **Odkazy v textu** jsou smaragdové a podtržené; samostatné odkazy (Instagram, recenze,
   trasa v mapách) jsou nenápadná tlačítka v obrysu.
 - **E-mail** (dstudiobeaty.cz@gmail.com) je v kontaktech, v patičce, v menu na mobilu,

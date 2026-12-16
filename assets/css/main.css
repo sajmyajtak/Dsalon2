@@ -921,6 +921,11 @@ html.js .sk.is-loaded img, html:not(.js) .sk img { opacity: 1; }
   position: absolute; left: 1rem; bottom: 0.9rem;
   font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
 }
+/* over a photograph the label sits on a small cream tab (the D silhouette of the buttons) */
+.pane img ~ .pane-label {
+  left: 0; bottom: 0.9rem; padding: 0.45rem 0.8rem 0.45rem 0.75rem;
+  background: var(--cream); color: var(--chocolate); border-radius: 0 999px 999px 0;
+}
 .work-foot { display: grid; gap: 1rem; margin-top: 1.5rem; justify-items: start; }
 @media (min-width: 60em) {
   .panes-scroller { --pane-gap: 1rem; overflow: visible; padding-inline: 0; width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
@@ -929,8 +934,8 @@ html.js .sk.is-loaded img, html:not(.js) .sk img { opacity: 1; }
 }
 
 /* ---------- Team: room for photographs ----------
-   Three photographs of the same size in one row on a three-column grid, their tops and
-   captions level. The heading and text above sit on the same columns: the title over the
+   Six photographs of the same size on a three-column grid (two rows), their tops
+   level. The heading and text above sit on the same columns: the title over the
    first two, the text over the third, both starting on one line. On phones the row
    scrolls sideways and snaps to each photograph. */
 .team { --team-gap: clamp(0.75rem, 1.6vw, 1.5rem); }
@@ -952,7 +957,7 @@ html.js .sk.is-loaded img, html:not(.js) .sk img { opacity: 1; }
 .team-media img { width: 100%; height: 100%; object-fit: cover; }
 .team-photo figcaption { padding-top: 0.75rem; font-size: 0.875rem; font-weight: 500; }
 @media (min-width: 48em) {
-  /* all three in view, the same size, on the page column */
+  /* three to a row, the same size, on the page column */
   .team .team-photos {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
     overflow: visible; padding-inline: 0; width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto;

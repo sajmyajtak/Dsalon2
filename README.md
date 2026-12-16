@@ -31,9 +31,10 @@ vyhledávačích. Před ostrým spuštěním tento řádek z `netlify.toml` sma�
 | `assets/fonts/` | Inter, Cormorant Garamond, League Gothic, Instrument Serif a Pinyon Script (vše SIL OFL), hostované lokálně |
 | `assets/logo/` | Logo vytažené z vektoru v brandbooku (čokoládová, krémová, bílá) |
 | `assets/img/hero/` | Scéna pro úvod (na šířku a na výšku) |
-| `assets/img/glass/` | Sedm ilustračních snímků služeb pro carousel (3 : 4, 768 × 1024) |
+| `assets/img/galerie/` | Pět fotografií prací ze salonu pro carousel (3 : 4, 720 × 960) |
+| `assets/img/prace/` | Pět fotografií prací do rámečků sekce Naše práce (4 : 5, 600 × 750) |
 | `assets/img/shop/` | Osm produktových zátiší pro karty ceníku (4 : 3, 1152 × 864) |
-| `assets/img/team/` | Tři ilustrační fotografie pro sekci Náš tým (4 : 5, 960 × 1200) |
+| `assets/img/team/` | Šest fotografií pro sekci Náš tým: tým, čtyři portréty, čekárna (4 : 5, 800 × 1000) |
 
 ## Úvod (hero)
 
@@ -103,7 +104,7 @@ zůstává ve stránce pro čtečky a vyhledávače.
 
 ## Carousel služeb
 
-Plnohodnotný carousel: nekonečná řada sedmi snímků (3 : 4) s popiskem, která se každé
+Plnohodnotný carousel: nekonečná řada pěti snímků (3 : 4) s popiskem, která se každé
 3 vteřiny sama posune o jeden snímek. Aktuální snímek sedí u levého okraje obsahu, řada
 běží až k oběma okrajům obrazovky a po posledním snímku plynule pokračuje prvním.
 
@@ -119,9 +120,9 @@ běží až k oběma okrajům obrazovky a po posledním snímku plynule pokraču
   nespustí a snímky se přepínají bez animace.
 - Bez JavaScriptu je to obyčejná řada posuvná do strany.
 - Snímky jsou v `index.html` (sekce „SLUŽBY V OBRAZE“); výměna = soubor stejného jména
-  v `assets/img/glass/`. Nový snímek = další `.gallery-item` (a upravit „ze 7“ u všech
+  v `assets/img/galerie/`. Nový snímek = další `.gallery-item` (a upravit „ze 5“ u všech
   snímků). Interval je `DWELL` v `main.js` (část 6c).
-- Současné snímky jsou ilustrační; až budou fotografie ze salonu, stačí je vyměnit.
+- Snímky jsou fotografie prací ze salonu; žádná se neopakuje v sekci Naše práce.
 
 ### Předlohy efektů
 
@@ -156,12 +157,8 @@ obě proměnné přepsat na `var(--font-serif)`.
 Na webu už nejsou žádné poznámky „Demo“ ani zástupné texty. Co stále chybí, je vedené
 jen tady:
 
-- **Naše práce** — pět rámečků 4:5 čeká na fotografie. Do `<li class="pane">` stačí
-  vložit `<img src="…" alt="…">`; linky v rámečku fotografie překryje.
-- **Carousel služeb, úvod, karty ceníku a tým** — ilustrační snímky nahradit fotografiemi
-  ze salonu.
-- **Náš tým** — portréty, jména a úrovně specialistek: soubory v `assets/img/team/`
-  vyměnit a do `<figcaption>` napsat jméno a úroveň.
+- **Úvod a karty ceníku** — ilustrační snímky nahradit fotografiemi ze salonu.
+- **Náš tým** — jména a úrovně specialistek: pod portrét doplnit `<figcaption>`.
 - **Sleva 10 % na první návštěvu** — na webu je bez dalších podmínek; pokud nějaké platí
   (které služby, kombinace s poukazem…), je potřeba je doplnit ke slevě v ceníku.
 - **Hodnocení na Google** — v kontaktu je napsané ručně (4,9 z 5, 32 recenzí podle profilu
@@ -213,8 +210,11 @@ produkt, poměr 4 : 3). Výměna = nahrazení souboru stejného jména.
   „Trasa v aplikaci“ ukazují na profil salonu v Mapách Google (špendlík ve dvoře, ne na
   čísle domu na ulici). „Jak se k nám dostanete“ jsou tři kroky hned pod tím; na širokých
   obrazovkách stojí kroky pod mapou.
-- **Náš tým:** tři stejně velké fotografie v jedné řadě; nadpis a text nad nimi sedí na
-  stejných sloupcích (na mobilu se fotky posouvají do strany).
+- **Náš tým:** šest stejně velkých fotografií (tým, čtyři portréty, čekárna) ve dvou
+  řadách po třech; nadpis a text nad nimi sedí na stejných sloupcích (na mobilu se fotky
+  posouvají do strany).
+- **Naše práce:** v každém z pěti rámečků je fotografie (překryje linky výlohy), název
+  služby je na krémovém štítku v rohu.
 - **Patička** je jeden čokoládový celek: výzva k rezervaci, čtyři sloupce (adresa,
   kontakt, otevírací doba, provozovatel), logo přes celou šířku a spodní lišta s odkazy.
 

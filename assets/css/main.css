@@ -934,8 +934,8 @@ html.js .sk.is-loaded img, html:not(.js) .sk img { opacity: 1; }
 }
 
 /* ---------- Team: room for photographs ----------
-   Six photographs of the same size on a three-column grid (two rows), their tops
-   level. The heading and text above sit on the same columns: the title over the
+   Photographs of the same size on a three-column grid, their tops level: the team and
+   the portraits first, then the salon; one landscape picture spans two columns. The heading and text above sit on the same columns: the title over the
    first two, the text over the third, both starting on one line. On phones the row
    scrolls sideways and snaps to each photograph. */
 .team { --team-gap: clamp(0.75rem, 1.6vw, 1.5rem); }
@@ -962,6 +962,11 @@ html.js .sk.is-loaded img, html:not(.js) .sk img { opacity: 1; }
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
     overflow: visible; padding-inline: 0; width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto;
   }
+  /* the landscape picture takes two columns and exactly the height of its row */
+  .team-photo--wide { grid-column: span 2; align-self: stretch; }
+  .team-photo--wide figure, .team-photo--wide .team-media { height: 100%; }
+  .team-photo--wide .team-media { position: relative; aspect-ratio: auto; }
+  .team-photo--wide .team-media img { position: absolute; inset: 0; }
 }
 @media (min-width: 64em) {
   .team-head { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--team-gap); align-items: start; }

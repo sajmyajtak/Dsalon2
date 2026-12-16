@@ -34,7 +34,7 @@ vyhledávačích. Před ostrým spuštěním tento řádek z `netlify.toml` sma�
 | `assets/img/galerie/` | Šest fotografií prací ze salonu pro carousel (3 : 4, 720 × 960) |
 | `assets/img/prace/` | Pět fotografií prací do rámečků sekce Naše práce (4 : 5, 600 × 750) |
 | `assets/img/shop/` | Osm produktových zátiší pro karty ceníku (4 : 3, 1152 × 864) |
-| `assets/img/team/` | Fotografie pro sekci Náš tým: tým, pět portrétů a salon (4 : 5, 800 × 1000; časopisy 3 : 2) |
+| `assets/img/team/` | Náš tým: celý tým a pět portrétů (4 : 5, 800 × 1000); fotky salonu čekají na umístění (QR kód s Wi-Fi rozmazaný) |
 
 ## Úvod (hero)
 
@@ -210,10 +210,11 @@ produkt, poměr 4 : 3). Výměna = nahrazení souboru stejného jména.
   „Trasa v aplikaci“ ukazují na profil salonu v Mapách Google (špendlík ve dvoře, ne na
   čísle domu na ulici). „Jak se k nám dostanete“ jsou tři kroky hned pod tím; na širokých
   obrazovkách stojí kroky pod mapou.
-- **Náš tým:** stejně velké fotografie po třech v řadě: celý tým a pět portrétů, pod nimi
-  salon (čekárna, koutek na líčení, manikúrní stůl, časopisy přes dva sloupce, vizitky).
-  Nadpis a text nad nimi sedí na stejných sloupcích; na mobilu se fotky posouvají do strany.
-  QR kód s Wi-Fi je na webových fotkách rozmazaný, aby se k síti salonu nedalo připojit z webu.
+- **Náš tým:** jen zaměstnankyně – celý tým a pět portrétů, dvě řady po třech; nadpis
+  a text nad nimi sedí na stejných sloupcích, na mobilu se fotky posouvají do strany.
+- **Fotky salonu** (`team/salon`, `koutek-liceni`, `manikurni-stul`, `casopisy`, `vizitky`)
+  jsou připravené, ale na stránce zatím nejsou – čeká se, kam je dát. QR kód s Wi-Fi je
+  na nich rozmazaný, aby se k síti salonu nedalo připojit z webu.
 - **Naše práce:** v každém z pěti rámečků je fotografie (překryje linky výlohy), název
   služby je na krémovém štítku v rohu.
 - **Patička** je jeden čokoládový celek: výzva k rezervaci, čtyři sloupce (adresa,

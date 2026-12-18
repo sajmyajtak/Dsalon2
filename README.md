@@ -31,7 +31,7 @@ vyhledávačích. Před ostrým spuštěním tento řádek z `netlify.toml` sma�
 | `assets/fonts/` | Inter, Cormorant Garamond, League Gothic, Instrument Serif a Pinyon Script (vše SIL OFL), hostované lokálně |
 | `assets/logo/` | Logo vytažené z vektoru v brandbooku (čokoládová, krémová, bílá) |
 | `assets/img/hero/` | Scéna pro úvod (na šířku a na výšku) |
-| `assets/img/galerie/` | Šest fotografií prací ze salonu pro carousel (3 : 4, 720 × 960) |
+| `assets/img/galerie/` | Čtyři fotografie prací ze salonu pro carousel (3 : 4, 720 × 960) |
 | `assets/img/prace/` | Pět fotografií prací do rámečků sekce Naše práce (4 : 5, 600 × 750) |
 | `assets/img/shop/` | Osm produktových zátiší pro karty ceníku (4 : 3, 1152 × 864) |
 | `assets/img/team/` | Náš tým: celý tým a pět portrétů (4 : 5, 800 × 1000); fotky salonu čekají na umístění (QR kód s Wi-Fi rozmazaný) |
@@ -104,7 +104,7 @@ zůstává ve stránce pro čtečky a vyhledávače.
 
 ## Carousel služeb
 
-Plnohodnotný carousel: nekonečná řada šesti snímků (3 : 4) s popiskem, která se každé
+Plnohodnotný carousel: nekonečná řada čtyř snímků (3 : 4) s popiskem, která se každé
 3 vteřiny sama posune o jeden snímek. Aktuální snímek sedí u levého okraje obsahu, řada
 běží až k oběma okrajům obrazovky a po posledním snímku plynule pokračuje prvním.
 
@@ -120,7 +120,7 @@ běží až k oběma okrajům obrazovky a po posledním snímku plynule pokraču
   nespustí a snímky se přepínají bez animace.
 - Bez JavaScriptu je to obyčejná řada posuvná do strany.
 - Snímky jsou v `index.html` (sekce „SLUŽBY V OBRAZE“); výměna = soubor stejného jména
-  v `assets/img/galerie/`. Nový snímek = další `.gallery-item` (a upravit „ze 6“ u všech
+  v `assets/img/galerie/`. Nový snímek = další `.gallery-item` (a upravit „ze 4“ u všech
   snímků). Interval je `DWELL` v `main.js` (část 6c).
 - Snímky jsou fotografie prací ze salonu; žádná se neopakuje v sekci Naše práce.
 

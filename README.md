@@ -211,7 +211,9 @@ produkt, poměr 4 : 3). Výměna = nahrazení souboru stejného jména.
   čísle domu na ulici). „Jak se k nám dostanete“ jsou tři kroky hned pod tím; na širokých
   obrazovkách stojí kroky pod mapou.
 - **Náš tým:** jen zaměstnankyně – celý tým a pět portrétů (oříznuté jednotně: oči ve stejné
-  výšce, hlavy stejně velké), dvě řady po třech; nadpis
+  výšce, hlavy stejně velké), na počítači všech šest v jedné řadě, na tabletu po třech. Jméno
+  se na počítači ukáže po najetí myší, na mobilu je vidět stále. **Jména jsou zatím provizorní**
+  (Kateřina, Tereza, Anna, Veronika, Lucie) – přepsat v `index.html` u `team-name`; nadpis
   a text nad nimi sedí na stejných sloupcích, na mobilu se fotky posouvají do strany.
 - **Fotky salonu** (`team/salon`, `koutek-liceni`, `manikurni-stul`, `casopisy`, `vizitky`)
   jsou připravené, ale na stránce zatím nejsou – čeká se, kam je dát. QR kód s Wi-Fi je
